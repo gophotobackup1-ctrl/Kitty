@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kitty 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:linear-gradient(180deg,#ffd6e8,#e0f7ff,#fff0f7);
+  height:100vh;
+  overflow:hidden;
+  color:#333;
+  font-family:'Press Start 2P',cursive;
+}
+
+/* mobile only */
+@media(min-width:768px){
+  body::before{
+    content:"Open on mobile 📱";
+    position:fixed;inset:0;
+    background:#fff0f6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff69b4;
+    font-size:1.2rem;
+    z-index:999;
+  }
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:18px;
+  text-align:center;
+}
+.active{display:block}
+
+.panel{
+  background:rgba(255,255,255,0.9);
+  border:3px solid #ff9acb;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:2rem;
+  color:#ff69b4;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:0.6rem;
+  line-height:1.8;
+}
+
+/* heart button */
+.heart-btn{
+  margin:25px auto;
+  width:90px;
+  height:90px;
+  background:#ff9acb;
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(255,105,180,0.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.heart-btn::after{
+  content:'💗';
+  font-size:34px;
+}
+
+/* petals */
+.petal{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation:fall 7s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+
+/* icons */
+.ocean{font-size:28px;margin:10px 0}
+.house{font-size:32px;margin:12px 0}
+
+/* love game */
+#loveGame{
+  margin-top:10px;
+  padding:10px;
+  border:2px dashed #ff9acb;
+  border-radius:12px;
+}
+#counter{
+  font-size:0.65rem;
+  margin-top:8px;
+  color:#ff69b4;
+}
+
+.signature{
+  margin-top:15px;
+  font-family:'Pacifico',cursive;
+  color:#ff69b4;
+  font-size:1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="panel">
+    <h1>Hey Kitty 🌸</h1>
+    <p>
+      This tiny little world<br>
+      was made just for you.<br><br>
+      Soft like cherry blossoms,<br>
+      warm like gentle sunlight,<br>
+      and calm… just like the way you feel to me.
+    </p>
+
+    <div class="heart-btn" onclick="go(2)"></div>
+    <p style="font-size:0.5rem">Tap the heart</p>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="panel">
+    <h1>Kitty & the ocean 🌊</h1>
+    <div class="ocean">🌊 🌊 🌊</div>
+    <p>
+      I imagine standing by the ocean with you, Kitty.<br><br>
+      Quiet waves,<br>
+      soft winds,<br>
+      and that peaceful feeling when nothing else matters<br>
+      except being right there together.
+    </p>
+
+    <div class="heart-btn" onclick="go(3)"></div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="panel">
+    <h1>Cozy dreams 🏡</h1>
+    <div class="house">🏡 🌸 🌊</div>
+    <p>
+      A small cozy house,<br>
+      warm lights at night,<br>
+      gentle laughs,<br><br>
+      and Kitty — turning ordinary moments<br>
+      into something soft, safe, and special.
+    </p>
+
+    <div class="heart-btn" onclick="go(4)"></div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="panel">
+    <h1>A tiny game 💗</h1>
+
+    <div id="loveGame">
+      <p>Tap the heart to collect love for Kitty</p>
+      <div class="heart-btn" onclick="collectLove()"></div>
+      <div id="counter">Love collected: 0</div>
+    </div>
+
+    <div class="heart-btn" onclick="go(5)"></div>
+    <p style="font-size:0.5rem">One last thing…</p>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="panel">
+    <h1>Kitty 💖</h1>
+    <p>
+      I don’t know what the future looks like,<br>
+      but I know this —<br><br>
+      I love the way you exist.<br>
+      The way you talk.<br>
+      The way you make moments softer.<br><br>
+      If this world had a favorite place,<br>
+      it would feel a lot like you, Kitty.
+    </p>
+
+    <div class="signature">— pwkie</div>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.page')[n-1].classList.add('active');
+}
+
+/* petals */
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='petal';
+  p.innerHTML='🌸';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=5+Math.random()*3+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),8000);
+},700);
+
+/* love game */
+let love=0;
+function collectLove(){
+  love++;
+  document.getElementById("counter").innerText =
+    "Love collected: "+love;
+}
+</script>
+
+</body>
+</html>
